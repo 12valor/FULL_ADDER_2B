@@ -1,0 +1,25 @@
+|full_adder_2b
+a[0] => a[0].IN1
+a[1] => a[1].IN1
+b[0] => b[0].IN1
+b[1] => b[1].IN1
+c[0] << half_adder:ha.sum
+c[1] << full_adder:fa.sum
+c[2] << full_adder:fa.cout
+
+
+|full_adder_2b|half_adder:ha
+a => Decoder0.IN0
+b => Decoder0.IN1
+sum <= sum.DB_MAX_OUTPUT_PORT_TYPE
+carry <= Decoder0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|full_adder_2b|full_adder:fa
+a => Decoder0.IN0
+b => Decoder0.IN1
+cin => Decoder0.IN2
+cout <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+sum <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+

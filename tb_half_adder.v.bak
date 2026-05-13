@@ -1,0 +1,9 @@
+// testbench for behavioral modeling
+module tb_half_adder;
+	//tb signals
+	reg a, b;
+	wire sum, carry;
+	//half adder instance
+	
+	
+	//apply simuli
